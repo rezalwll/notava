@@ -104,8 +104,6 @@
 .steps a {
   color: var(--primary-dark);
   font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 
 .figure {

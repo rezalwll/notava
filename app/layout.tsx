@@ -1,4 +1,6 @@
+import { FieldWarnings } from './../components/field-warnings';
 import Script from "next/script";
+import { SmoothScroll } from "../components/smooth-scroll";
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 
@@ -62,9 +64,11 @@ export default function RootLayout({
         suppressHydrationWarning
         className={`${iranYekanSans.variable} ${iranYekanSerif.variable}`}
       >
+        <FieldWarnings />
         <PwaRuntime />
         {children}
         <Script src="/dropdown.js" strategy="afterInteractive" />
+        <SmoothScroll />
       </body>
     </html>
   );

@@ -70,7 +70,7 @@ export function NoteEditorHeader({
             });
           }}
           placeholder="صفحه بدون عنوان"
-          className="mb-3 w-full border-none bg-transparent text-[30px] font-bold tracking-[-0.02em] text-[#23324d] outline-none placeholder:text-[#9b9faf] md:text-[22px] md:font-normal"
+          className="mb-3 w-full border-none bg-transparent text-[clamp(22px,6.5vw,30px)] font-bold tracking-[-0.02em] text-[#23324d] outline-none not-focus:text-ellipsis placeholder:text-[#9b9faf] md:text-[22px] md:font-normal"
           dir="rtl"
           aria-label="عنوان صفحه"
         />

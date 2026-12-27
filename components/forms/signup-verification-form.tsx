@@ -50,6 +50,7 @@ export function SignupVerificationForm({
             inputMode="numeric"
             autoComplete="one-time-code"
             pattern="[0-9]{6}"
+            data-invalid-message="کد تأیید را با ۶ رقم وارد کنید."
             dir="ltr"
             className="w-full rounded-2xl border border-stone-300 bg-white px-4 py-3 text-center text-2xl tracking-[0.45em] text-stone-900 shadow-sm outline-none ring-0 transition placeholder:text-stone-400 focus:border-amber-500"
             placeholder="000000"

@@ -86,8 +86,8 @@ export function MobileShellNavigation({
     return (
       <>
         <header className="sticky top-0 z-40 border-b border-[#ececf4] bg-white/95 backdrop-blur-xl">
-          <div className="relative flex min-h-14 items-center justify-center px-32">
-            <div className="absolute left-3 flex items-center gap-1">
+          <div className="flex min-h-14 items-center justify-between px-3" dir="ltr">
+            <div className="flex shrink-0 items-center gap-1" dir="rtl">
               <SyncStatusIndicator userId={currentUser.id} variant="plain" />
               <SearchTrigger
                 ariaLabel="باز کردن جست‌وجو"
@@ -107,7 +107,8 @@ export function MobileShellNavigation({
             <button
               type="button"
               onClick={toggleSections}
-              className="min-w-0 max-w-full px-2 text-center"
+              className="min-h-10 min-w-0 px-2 text-center"
+              dir="rtl"
               aria-label="باز کردن مجموعه‌ها"
             >
               <span className="block truncate text-sm font-bold text-[#23324d]">
@@ -115,7 +116,7 @@ export function MobileShellNavigation({
               </span>
             </button>
 
-            <div className="absolute right-3 flex justify-end">
+            <div className="flex shrink-0 justify-end">
               <button
                 type="button"
                 onClick={() => router.back()}
