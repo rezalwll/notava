@@ -59,6 +59,9 @@ const STANDARD_COLORS = [
 
 type ColorMenuKind = "text" | "highlight";
 
+const desktopMenuButtonClass =
+  "flex h-[var(--editor-toolbar-button-size)] items-center gap-1 rounded-xl border border-white/60 bg-white/82 px-1.5 text-xs text-[#3f4b7b] shadow-[0_8px_20px_rgba(116,125,255,0.14)] outline-none disabled:cursor-not-allowed 2xl:gap-1.5 2xl:px-2";
+
 function ColorSwatch({ color }: { color: string }) {
   return (
     <span
@@ -180,7 +183,7 @@ function ToolbarButton({
       onClick={onClick}
       disabled={disabled}
       className={[
-        "inline-flex h-9 w-9 items-center justify-center rounded-xl border text-[#3f4b7b] shadow-[0_8px_20px_rgba(116,125,255,0.14)] transition",
+        "inline-flex size-[var(--editor-toolbar-button-size,2.25rem)] items-center justify-center rounded-xl border text-[#3f4b7b] shadow-[0_8px_20px_rgba(116,125,255,0.14)] transition",
         disabled
           ? "cursor-not-allowed border-white/35 bg-white/45 text-[#8e97bd] shadow-none"
           : active
@@ -498,7 +501,11 @@ export function EditorToolbar({
   }
 
   return (
-    <div className="flex min-w-0 flex-wrap items-center gap-2 rounded-[22px] border border-white/55 bg-[linear-gradient(135deg,rgba(159,161,255,0.36)_0%,rgba(181,186,255,0.32)_36%,rgba(174,226,255,0.34)_72%,rgba(217,249,223,0.34)_100%)] px-2.5 py-2 shadow-[0_14px_34px_rgba(116,125,255,0.14)] backdrop-blur">
+    <div
+      role="group"
+      aria-label="ابزارهای ویرایش یادداشت"
+      className="flex min-w-0 items-center gap-1 overflow-x-auto whitespace-nowrap rounded-[22px] border border-white/55 bg-[linear-gradient(135deg,rgba(159,161,255,0.36)_0%,rgba(181,186,255,0.32)_36%,rgba(174,226,255,0.34)_72%,rgba(217,249,223,0.34)_100%)] px-1.5 py-1.5 shadow-[0_14px_34px_rgba(116,125,255,0.14)] backdrop-blur [--editor-toolbar-button-size:2rem] [scrollbar-width:none] 2xl:gap-1.5 2xl:px-2.5 2xl:[--editor-toolbar-button-size:2.25rem] [&>button]:shrink-0"
+    >
       <ToolbarButton
         label="واگرد"
         disabled={
@@ -520,7 +527,7 @@ export function EditorToolbar({
         <Redo2 className="h-4 w-4" />
       </ToolbarButton>
 
-      <div className="mx-1 h-7 w-px bg-white/55" />
+      <div className="h-6 w-px shrink-0 bg-white/55" />
 
       <ToolbarButton
         label="تراز راست"
@@ -547,7 +554,7 @@ export function EditorToolbar({
         <AlignJustify className="h-4 w-4" />
       </ToolbarButton>
 
-      <div className="mx-1 h-7 w-px bg-white/55" />
+      <div className="h-6 w-px shrink-0 bg-white/55" />
 
       <ToolbarButton
         label="جهت متن راست به چپ"
@@ -566,7 +573,7 @@ export function EditorToolbar({
         <PilcrowRight className="h-4 w-4" />
       </ToolbarButton>
 
-      <div className="mx-1 h-7 w-px bg-white/55" />
+      <div className="h-6 w-px shrink-0 bg-white/55" />
 
       <ToolbarButton
         label="مورب"
@@ -585,7 +592,7 @@ export function EditorToolbar({
         <Bold className="h-4 w-4" />
       </ToolbarButton>
 
-      <div className="mx-1 h-7 w-px bg-white/55" />
+      <div className="h-6 w-px shrink-0 bg-white/55" />
 
       <ToolbarButton
         label="فهرست نشانه‌دار"
@@ -602,7 +609,7 @@ export function EditorToolbar({
         <ListTodo className="h-4 w-4" />
       </ToolbarButton>
 
-      <div className="mx-1 h-7 w-px bg-white/55" />
+      <div className="h-6 w-px shrink-0 bg-white/55" />
 
       <ToolbarButton
         label="افزودن تصویر"
@@ -612,7 +619,7 @@ export function EditorToolbar({
         <ImagePlus className="h-4 w-4" />
       </ToolbarButton>
 
-      <div className="mx-1 h-7 w-px bg-white/55" />
+      <div className="h-6 w-px shrink-0 bg-white/55" />
       <button
         ref={textColorButtonRef}
         type="button"
@@ -622,7 +629,7 @@ export function EditorToolbar({
         disabled={!toolbarState.hasActiveBlock}
         onMouseDown={(event) => event.preventDefault()}
         onClick={() => toggleColorMenu("text")}
-        className="flex items-center gap-2 rounded-xl border border-white/60 bg-white/82 px-2 py-1 text-xs text-[#3f4b7b] shadow-[0_8px_20px_rgba(116,125,255,0.14)] outline-none disabled:cursor-not-allowed"
+        className={desktopMenuButtonClass}
       >
         <span>رنگ</span>
         <ColorSwatch color={toolbarState.textColor} />
@@ -637,7 +644,7 @@ export function EditorToolbar({
         disabled={!toolbarState.hasActiveBlock}
         onMouseDown={(event) => event.preventDefault()}
         onClick={() => toggleColorMenu("highlight")}
-        className="flex items-center gap-1.5 rounded-xl border border-white/60 bg-white/82 px-2 py-1 text-xs text-[#3f4b7b] shadow-[0_8px_20px_rgba(116,125,255,0.14)] outline-none disabled:cursor-not-allowed"
+        className={desktopMenuButtonClass}
       >
         <Highlighter className="h-4 w-4" />
         <ColorSwatch color={toolbarState.highlightColor} />
@@ -657,7 +664,7 @@ export function EditorToolbar({
           setColorMenuKind(null);
           setIsFontSizeMenuOpen((current) => !current);
         }}
-        className="flex items-center gap-2 rounded-xl border border-white/60 bg-white/82 px-2 py-1 text-xs text-[#3f4b7b] shadow-[0_8px_20px_rgba(116,125,255,0.14)] outline-none disabled:cursor-not-allowed"
+        className={desktopMenuButtonClass}
       >
         <span>سایز</span>
         <span className="inline-flex items-center gap-1">

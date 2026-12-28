@@ -139,7 +139,7 @@ test("keeps the desktop editor inside the viewport with isolated scrolling", asy
     .toBe(0);
 });
 
-test("keeps the desktop account controls and editor toolbar inside a narrow viewport", async ({
+test("keeps the desktop toolbar in one row with the account controls visible", async ({
   page,
   account,
 }) => {
@@ -150,11 +150,30 @@ test("keeps the desktop account controls and editor toolbar inside a narrow view
     name: "پشتیبانی و ارتباط با توسعه‌دهنده",
   });
   const profile = page.getByRole("button", { name: new RegExp(account.username) });
-  const fontSize = page.getByRole("button", { name: "font-size", exact: true });
+  const toolbar = page.getByRole("group", { name: "ابزارهای ویرایش یادداشت" });
+  const fontSize = toolbar.getByRole("button", { name: "font-size", exact: true });
 
-  await expect(support).toBeInViewport({ ratio: 1 });
-  await expect(profile).toBeInViewport({ ratio: 1 });
-  await expect(fontSize).toBeInViewport({ ratio: 1 });
+  for (const width of [1280, 1536, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    await expect(support).toBeInViewport({ ratio: 1 });
+    await expect(profile).toBeInViewport({ ratio: 1 });
+    await expect(fontSize).toBeInViewport({ ratio: 1 });
+
+    const geometry = await toolbar.evaluate((element) => {
+      const centers = Array.from(element.querySelectorAll("button"), (button) => {
+        const rect = button.getBoundingClientRect();
+        return rect.top + rect.height / 2;
+      });
+      return {
+        rowCenterDifference: Math.max(...centers) - Math.min(...centers),
+        clippedWidth: element.scrollWidth - element.clientWidth,
+        height: element.getBoundingClientRect().height,
+      };
+    });
+    expect(geometry.rowCenterDifference).toBeLessThanOrEqual(1);
+    expect(geometry.clippedWidth).toBeLessThanOrEqual(1);
+    expect(geometry.height).toBeLessThanOrEqual(52);
+  }
 });
 
 test("centers the mobile profile menu and its administration link", async ({
