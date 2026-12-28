@@ -6,6 +6,9 @@ import { publicContentPaths } from "@/lib/public-site";
 const isDevelopment = process.env.NODE_ENV !== "production";
 const safeIdPattern = /^[a-zA-Z0-9._:-]{1,128}$/;
 const serverActionIdPattern = /^[a-f0-9]{40,128}$/i;
+// Signed-out visitors to these areas still need the login flow.
+const privatePath =
+  /^\/(?:workspace|notebooks|pages|trash|settings|support|admin|lock|api|actions)(?:\/|$)/i;
 
 function safeRequestId(value: string | null) {
   return value && safeIdPattern.test(value) ? value : null;
@@ -46,7 +49,7 @@ export async function proxy(request: NextRequest) {
     return response;
   }
 
-  if (pathname === "/api/health") {
+  if (pathname === "/api/health" || pathname === "/404") {
     return next();
   }
   const isGuestOnlyRoute =
@@ -80,6 +83,23 @@ export async function proxy(request: NextRequest) {
   );
 
   if (!session?.userId) {
+    // Unknown addresses may only render the public error page. Never forward
+    // an unauthenticated request to an unlisted application route.
+    if (
+      !privatePath.test(pathname) &&
+      (request.method === "GET" || request.method === "HEAD")
+    ) {
+      const missing = request.nextUrl.clone();
+      missing.pathname = "/404";
+      missing.search = "";
+      const response = NextResponse.rewrite(missing, {
+        request: { headers: forwardedHeaders },
+      });
+      response.headers.set("x-request-id", requestId);
+      response.headers.set("x-correlation-id", correlationId);
+      return response;
+    }
+
     const loginUrl = new URL("/login", request.url);
     loginUrl.searchParams.set("next", pathname);
     return redirect(loginUrl);
