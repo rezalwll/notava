@@ -49,7 +49,7 @@ export function LandingFooter({ showTopLink = true }: { showTopLink?: boolean } 
           <address className={styles.footerContact}>
             <strong>اطلاعات تماس</strong>
             <span>تهران، میدان ونک، کوچه باران‌برگ، پلاک ۲۶، واحد ۵</span>
-            <span>تلفن <bdi dir="ltr">۰۲۱‑۰۳۶۱‑۵۸۴۷</bdi></span>
+            <span>تلفن <bdi dir="ltr">۰۲۱-۰۳۶۱۵۸۴۷</bdi></span>
           </address>
         </div>
         <nav aria-labelledby="footer-explore">
