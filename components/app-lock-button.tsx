@@ -24,8 +24,9 @@ export function AppLockButton({
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
-  function getReturnPath() {
-    return `${window.location.pathname}${window.location.search}`;
+  function navigateToLock() {
+    const returnTo = `${window.location.pathname}${window.location.search}`;
+    window.location.replace(`/lock?returnTo=${encodeURIComponent(returnTo)}`);
   }
 
   async function lockApp() {
@@ -41,9 +42,7 @@ export function AppLockButton({
         setError(result.error ?? "قفل‌کردن برنامه ممکن نشد");
         return;
       }
-      window.location.assign(
-        `/lock?returnTo=${encodeURIComponent(getReturnPath())}`,
-      );
+      navigateToLock();
     } catch {
       setError("ارتباط با سرور برقرار نشد");
     } finally {
@@ -102,9 +101,7 @@ export function AppLockButton({
         setPattern([]);
         return;
       }
-      window.location.assign(
-        `/lock?returnTo=${encodeURIComponent(getReturnPath())}`,
-      );
+      navigateToLock();
     } catch {
       setError("ارتباط با سرور برقرار نشد");
       setPattern([]);

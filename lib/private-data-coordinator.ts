@@ -136,7 +136,7 @@ function sendMessage(current: Registration, message: CoordinatorMessage) {
 
 function hardNavigateToLogin() {
   if (typeof window !== "undefined") {
-    window.location.assign("/login");
+    window.location.replace("/login");
   }
 }
 
