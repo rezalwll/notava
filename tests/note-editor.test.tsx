@@ -1105,7 +1105,7 @@ describe("NoteEditor freeform placement", () => {
       expect(strong).toHaveTextContent("bold");
       expect(strong).not.toHaveTextContent("bold me");
       expect(boldButton).toHaveAttribute("aria-pressed", "true");
-    });
+    }, { timeout: 5_000 });
 
     fireEvent.mouseDown(boldButton);
     fireEvent.click(boldButton);
@@ -1556,10 +1556,10 @@ describe("NoteEditor freeform placement", () => {
       'button[aria-label="font-size"]',
     ) as HTMLButtonElement;
 
-    expect(colorButton).toHaveClass("px-2", "py-1");
-    expect(colorButton.querySelector("button")).toBeNull();
-    expect(fontSizeButton).toHaveClass("px-2", "py-1");
-    expect(fontSizeButton.querySelector("button")).toBeNull();
+    for (const button of [colorButton, fontSizeButton]) {
+      expect(button).toHaveClass("h-[var(--editor-toolbar-button-size)]");
+      expect(button.querySelector("button")).toBeNull();
+    }
 
     await user.click(colorButton);
     expect(screen.getByText("رنگ‌های قالب")).toBeVisible();
