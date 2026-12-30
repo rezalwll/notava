@@ -1197,6 +1197,32 @@ describe("NoteEditor freeform placement", () => {
     });
   });
 
+  it("converts dash-space before existing text only at the start of a line", async () => {
+    const user = userEvent.setup();
+    const before = "خط اول\n  ";
+    const text = "خرید نان\nخط آخر";
+    const { container } = renderEditor(
+      serializeFreeformDocument({
+        type: "freeform-v1",
+        blocks: [{ id: "existing", x: 48, y: 72, width: 240, text: before + text }],
+      }),
+    );
+    await waitForHydration();
+    const textarea = container.querySelector("textarea") as HTMLTextAreaElement;
+    await user.click(textarea);
+    textarea.setSelectionRange(before.length, before.length);
+    await user.keyboard("- ");
+
+    expect(textarea).toHaveValue(`${before}● ${text}`);
+    expect(textarea.selectionStart).toBe(before.length + 2);
+    expect(textarea.selectionEnd).toBe(before.length + 2);
+
+    const middle = textarea.value.indexOf("نان");
+    textarea.setSelectionRange(middle, middle);
+    await user.keyboard("- ");
+    expect(textarea).toHaveValue(`${before}● خرید - نان\nخط آخر`);
+  });
+
   it("starts the next todo unchecked and exits an empty todo item", async () => {
     const { container } = renderEditor(
       serializeFreeformDocument({

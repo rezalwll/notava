@@ -503,23 +503,18 @@ export function useNoteEditorBlockActions({
       selectionStart,
     );
 
-    // Keep the familiar Markdown shortcut in plain text blocks. Rich-text
-    // blocks get this from Tiptap, while text blocks need to convert it here.
-    const markdownBulletMatch = lineText.match(/^([ \t]*)-$/);
+    // Only the prefix before the caret matters when adding a bullet to existing text.
     if (
       event.key === " " &&
-      selectionStart === lineEnd &&
-      markdownBulletMatch
+      /^[ \t]*-$/.test(block.text.slice(lineStart, selectionStart))
     ) {
       event.preventDefault();
-      const indentation = markdownBulletMatch[1];
+      const dashPosition = selectionStart - 1;
       const nextText =
-        block.text.slice(0, lineStart) +
-        indentation +
+        block.text.slice(0, dashPosition) +
         BULLET_PREFIX +
-        block.text.slice(lineEnd);
-      const nextCursorPosition =
-        lineStart + indentation.length + BULLET_PREFIX.length;
+        block.text.slice(selectionStart);
+      const nextCursorPosition = dashPosition + BULLET_PREFIX.length;
 
       selectionRestoreRef.current = {
         id: block.id,
