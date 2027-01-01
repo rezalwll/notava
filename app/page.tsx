@@ -237,9 +237,9 @@ export default function LandingPage() {
 
         <section className={styles.questionsSection} id="questions">
           <SectionHeading
-            eyebrow="چند سؤال کوتاه"
+            eyebrow="چند سوال کوتاه"
             title="قبل از شروع شاید این‌ها به کارت بیاد"
-            description="چند جواب ساده برای سؤال‌هایی که ممکنه موقع شروع داشته باشی"
+            description="چند جواب ساده برای سوال‌هایی که ممکنه موقع شروع داشته باشی"
           />
           <div className={styles.faqList}>
             <details>
